@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="canonical" href="https://leonverde.pe/servicios/web/libro-de-reclamaciones/">
+<title>Libro de reclamaciones virtual gratis: generador y modelo · León Verde</title>
+<meta name="description" content="Genera la hoja de reclamación, el texto del aviso para tu web y la respuesta al consumidor, con el plazo de 15 días hábiles. Requisitos según Indecopi, con enlaces.">
+<meta name="theme-color" content="#0b0806">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_PE">
+<meta property="og:site_name" content="León Verde">
+<meta property="og:title" content="Libro de reclamaciones virtual: generador de hoja, aviso y respuesta">
+<meta property="og:description" content="Genera la hoja de reclamación, el texto del aviso para tu web y la respuesta al consumidor, con el plazo de 15 días hábiles. Requisitos según Indecopi, con enlaces.">
+<meta property="og:url" content="https://leonverde.pe/servicios/web/libro-de-reclamaciones/">
+<meta property="og:image" content="https://leonverde.pe/servicios/img/og-web.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/unbounded-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/manrope-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="nudo.svg" type="image/svg+xml">
+<style>
+.bv .barra-lang{margin-left:auto}
+.bv-form{display:grid;gap:18px}
+.bv-et{display:block;margin:0 0 8px;font:700 15px/1.3 var(--ui)}
+.bv-form .h2-chips{margin:0}
+.bv-form input[type=text],.bv-form input[type=number],.bv-form input[type=date],.bv-form input[type=time]{box-sizing:border-box;width:100%;min-height:46px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.05);color:var(--text);font:600 16px/1 var(--ui);color-scheme:dark}
+.bv-form input:focus{border-color:var(--c);outline:none}
+.bv-dos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bv-dos label,.bv-tres label{display:grid;gap:6px;font:700 14px/1.3 var(--ui)}
+.bv-tres{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+@media (max-width:560px){.bv-tres{grid-template-columns:1fr 1fr}}
+.bv-prov{padding:14px;border:1px solid var(--line);border-top:3px solid var(--c);border-radius:14px;background:rgba(255,255,255,.03)}
+.bv-prov h3{margin:0 0 10px;font:700 16px/1.25 var(--disp)}
+.bv-provs{display:grid;gap:14px}
+@media (min-width:900px){.bv-provs{grid-template-columns:repeat(3,1fr)}}
+.bv-preg{padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.03)}
+.bv-preg p{margin:0 0 10px;font:700 15.5px/1.4 var(--ui)}
+.bv-salida{margin:22px 0 0}
+.bv-salidas{display:grid;gap:16px;margin:0}
+@media (min-width:900px){.bv-salidas{grid-template-columns:1fr 1fr}.bv-card--ancho{grid-column:1/-1}}
+.bv-card{padding:16px;border:1px solid var(--line);border-top:3px solid var(--c);border-radius:16px;background:rgba(255,255,255,.03)}
+.bv-card h3{margin:0 0 4px;font:700 18px/1.25 var(--disp)}
+.bv-sub{margin:0 0 10px;color:var(--muted);font:400 14px/1.45 var(--ui)}
+.bv-card textarea{box-sizing:border-box;display:block;width:100%;min-height:170px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#0f0b08;color:var(--text);font:400 15px/1.5 var(--ui);resize:vertical}
+.bv-card textarea:focus{border-color:var(--c);outline:none}
+.bv-pie{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:10px}
+.bv-cont{margin-right:auto;color:var(--c2);font:700 13px/1.3 var(--ui);font-variant-numeric:tabular-nums}
+.bv-aviso{flex-basis:100%;margin:0;color:var(--muted);font:400 13px/1.4 var(--ui)}
+.bv-aviso[data-falta]{color:#ffb36b}
+.bv-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border:1px solid var(--c);border-radius:999px;background:var(--c);color:#06140c;font:700 14px/1 var(--ui);text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.bv-btn svg{width:18px;height:18px}.bv-btn svg path{fill:currentColor}
+.bv-btn--2{background:transparent;color:var(--text);border-color:var(--line)}
+.bv-btn--2:hover{border-color:var(--c)}
+.bv-cta{margin:22px 0 0;padding:18px;border:1px dashed color-mix(in srgb,var(--c) 65%,transparent);border-radius:16px;background:color-mix(in srgb,var(--c) 8%,transparent)}
+.bv-cta h3{margin:0 0 6px;font:700 18px/1.3 var(--disp)}
+.bv-cta p{margin:0 0 12px;font:400 15.5px/1.5 var(--ui)}
+.bv-nota{max-width:760px;margin:14px 0 0;color:var(--muted);font:400 13.5px/1.5 var(--ui)}
+.bv-nota a,.bv-pasos a,.bv-claves a,.bv-fuentes a,.herr-texto a{color:var(--c2)}
+.bv-pasos{display:grid;gap:12px;max-width:760px;margin:0 0 14px;padding:0;list-style:none;counter-reset:paso}
+.bv-pasos li{counter-increment:paso;position:relative;padding:14px 16px 14px 56px;border:1px solid var(--line);border-left:3px solid var(--c);border-radius:14px;background:rgba(255,255,255,.035);font:400 16px/1.55 var(--ui)}
+.bv-pasos li::before{content:counter(paso);position:absolute;left:14px;top:14px;display:grid;place-items:center;width:28px;height:28px;border:2px solid var(--c);border-radius:50%;color:var(--c2);font:700 13px/1 var(--disp)}
+.bv-claves{display:grid;gap:10px;max-width:760px;margin:0 0 14px;padding:0 0 0 20px;font:400 16.5px/1.6 var(--ui)}
+.bv-fuentes{display:grid;gap:8px;max-width:760px;margin:0;padding:0 0 0 20px;font:400 15px/1.5 var(--ui)}
+.h3-idiomas{display:flex;justify-content:center;gap:18px;margin:18px 0 0;font:700 13px/1 var(--ui);letter-spacing:.12em}
+.h3-idiomas a{color:var(--muted);text-decoration:none}
+.h3-idiomas a[aria-current]{color:var(--c2)}
+.pq-lista{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.pq-lista li{padding:10px 12px 10px 38px;position:relative;border-radius:10px;background:rgba(255,255,255,.04);font:400 15px/1.5 var(--ui)}
+.pq-lista li::before{content:"✓";position:absolute;left:12px;top:10px;color:var(--c2);font-weight:700}
+.pq-lista li.no::before{content:"—";color:#ffb36b}
+.pq-tabla{width:100%;border-collapse:collapse;font:400 14.5px/1.4 var(--ui);font-variant-numeric:tabular-nums}
+.pq-tabla th,.pq-tabla td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right}
+.pq-tabla th:first-child,.pq-tabla td:first-child{text-align:left}
+.pq-tabla th{color:var(--muted);font-weight:700;font-size:13px}
+.pq-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.pq-tabla td,.pq-tabla th{white-space:nowrap}
+.pq-tabla td:first-child,.pq-tabla th:first-child{white-space:normal}
+@media (max-width:560px){.bv-dos{grid-template-columns:1fr}.pq-tabla{font-size:13px}.pq-tabla th,.pq-tabla td{padding:7px 5px}}
+.pq-tabla .mejor{color:var(--c2);font-weight:700}
+.pq-veredicto{margin:0 0 14px;padding:16px;border:2px solid var(--c);border-radius:16px;background:color-mix(in srgb,var(--c) 10%,transparent)}
+.pq-veredicto b{display:block;margin:0 0 4px;font:700 19px/1.3 var(--disp)}
+.pq-veredicto span{font:400 15.5px/1.5 var(--ui)}
+.pq-barra{display:grid;gap:10px;margin:0 0 14px}
+.pq-barra div{display:grid;grid-template-columns:130px 1fr 110px;gap:10px;align-items:center;font:400 14px/1.3 var(--ui)}
+@media (max-width:560px){.pq-barra div{grid-template-columns:90px 1fr 84px}}
+.pq-barra i{display:block;height:16px;border-radius:8px;background:var(--c);min-width:3px}
+.pq-barra i.b2{background:#e0a15a}
+.pq-barra b{text-align:right;font-variant-numeric:tabular-nums}
+.pq-tiempo{display:flex;height:34px;margin:0 0 14px;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.pq-tiempo span{display:grid;place-items:center;min-width:0;color:#06140c;font:700 12px/1 var(--ui);overflow:hidden;white-space:nowrap}
+.pq-bloque{padding:14px 16px;border:1px solid var(--line);border-left:4px solid var(--c);border-radius:14px;background:rgba(255,255,255,.035)}
+.pq-bloque h3{margin:0 0 8px;font:700 16px/1.3 var(--disp)}
+.pq-bloque p{margin:0 0 6px;font:400 15px/1.5 var(--ui)}
+.pq-bloque p small{display:inline-block;margin-right:6px;color:var(--c2);font:700 11.5px/1 var(--ui);letter-spacing:.1em;text-transform:uppercase}
+.pq-bloques{display:grid;gap:12px;margin:0 0 14px}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","@id":"https://leonverde.pe/#estudio","name":"León Verde","url":"https://leonverde.pe/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Generador de hoja de reclamación, aviso y respuesta","url":"https://leonverde.pe/servicios/web/libro-de-reclamaciones/","applicationCategory":"BusinessApplication","operatingSystem":"Web","inLanguage":"es-PE","offers":{"@type":"Offer","price":"0","priceCurrency":"PEN"},"provider":{"@id":"https://leonverde.pe/#estudio"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Es obligatorio el libro de reclamaciones virtual?","acceptedAnswer":{"@type":"Answer","text":"Todos los establecimientos comerciales abiertos al público, físicos o virtuales, deben contar con un Libro de Reclamaciones, según Indecopi. Si vendes por una web, el libro virtual debe estar accesible en esa misma web."}},{"@type":"Question","name":"¿Hay un libro de reclamaciones virtual gratis?","acceptedAnswer":{"@type":"Answer","text":"Sí: Indecopi puso a disposición «Tu Libro de Reclamaciones», una plataforma gratuita que genera el formato oficial de la hoja y el aviso, en versión física y virtual. Está en consumidor.indecopi.gob.pe/tulibro ."}},{"@type":"Question","name":"¿Cuánto tiempo tengo para responder un reclamo?","acceptedAnswer":{"@type":"Answer","text":"Un máximo de 15 días hábiles, improrrogables. La respuesta debe ser escrita e informar las acciones adoptadas."}},{"@type":"Question","name":"¿Hay que legalizarlo o registrarlo en Indecopi?","acceptedAnswer":{"@type":"Answer","text":"No. Según Indecopi, el libro no requiere legalización notarial ni se registra o certifica ante Indecopi."}},{"@type":"Question","name":"¿Necesito además un libro físico?","acceptedAnswer":{"@type":"Answer","text":"Indecopi indica que no es obligatorio tener el físico además del virtual, pero sí un libro físico de respaldo para cuando no se pueda usar el virtual."}},{"@type":"Question","name":"¿Este generador reemplaza el formato oficial?","acceptedAnswer":{"@type":"Answer","text":"No. Ordena tus textos y te recuerda los campos mínimos, pero el formato oficial está en el Anexo I del Decreto Supremo N.º 011-2011-PCM y se genera en la plataforma de Indecopi."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"León Verde","item":"https://leonverde.pe/servicios/"},{"@type":"ListItem","position":2,"name":"Webs","item":"https://leonverde.pe/servicios/web/"},{"@type":"ListItem","position":3,"name":"Libro de reclamaciones","item":"https://leonverde.pe/servicios/web/libro-de-reclamaciones/"}]}</script>
+</head>
+<body class="herr-pagina bv" data-herr="libro" style="--c:#3fa66b">
+<nav class="barra" aria-label="Navegación">
+  <a href="https://leonverde.pe/servicios/">← Servicios</a>
+  <a class="barra-lang" href="https://leonverde.pe/servicios/ru/web/libro-de-reclamaciones/" hreflang="ru" lang="ru">RU</a>
+  <a class="marca" href="https://leonverde.pe/servicios/">León Verde</a>
+</nav>
+<main class="herr-main">
+  <header class="herr-cab">
+    <h1><span class="hilo-nombre"><i aria-hidden="true"></i>Web · libro de reclamaciones</span> Libro de reclamaciones virtual gratis: generador de hoja, aviso y respuesta</h1>
+    <p class="lead">Escribe los datos de tu negocio: salen la hoja con los campos mínimos que pide Indecopi, el texto del aviso para tu web y un modelo de respuesta, con el último día para contestar.</p>
+    <figure class="herr-graf"><svg viewBox="0 0 560 230" role="img" aria-label="Un cordón con tres papeles: hoja de reclamación, aviso en la web y respuesta"><line x1="12" y1="28" x2="548" y2="28" stroke="#e0a15a" stroke-width="5.5" stroke-linecap="round"/><g class="kp-sway" style="animation-delay:0s"><line x1="95" y1="30" x2="95" y2="116" stroke="#3fa66b" stroke-width="2.4"/><ellipse cx="95" cy="50" rx="6" ry="4.6" fill="#3fa66b"/><ellipse cx="95" cy="70" rx="6" ry="4.6" fill="#9be7b4"/><rect x="17" y="120" width="156" height="58" rx="14" fill="#202c33" stroke="#3fa66b" stroke-width="1.5"/><text x="95" y="145" text-anchor="middle" fill="#e9edef" font-size="17" font-weight="700" font-family="Manrope,sans-serif">Hoja</text><text x="95" y="165" text-anchor="middle" fill="#9be7b4" font-size="13" font-family="Manrope,sans-serif">campos mínimos</text></g><g class="kp-sway" style="animation-delay:-0.9s"><line x1="280" y1="30" x2="280" y2="134" stroke="#3fa66b" stroke-width="2.4"/><ellipse cx="280" cy="50" rx="6" ry="4.6" fill="#3fa66b"/><ellipse cx="280" cy="70" rx="6" ry="4.6" fill="#9be7b4"/><ellipse cx="280" cy="90" rx="6" ry="4.6" fill="#3fa66b"/><rect x="202" y="138" width="156" height="58" rx="14" fill="#202c33" stroke="#3fa66b" stroke-width="1.5"/><text x="280" y="163" text-anchor="middle" fill="#e9edef" font-size="17" font-weight="700" font-family="Manrope,sans-serif">Aviso</text><text x="280" y="183" text-anchor="middle" fill="#9be7b4" font-size="13" font-family="Manrope,sans-serif">en tu web</text></g><g class="kp-sway" style="animation-delay:-1.8s"><line x1="465" y1="30" x2="465" y2="116" stroke="#3fa66b" stroke-width="2.4"/><ellipse cx="465" cy="50" rx="6" ry="4.6" fill="#3fa66b"/><ellipse cx="465" cy="70" rx="6" ry="4.6" fill="#9be7b4"/><rect x="387" y="120" width="156" height="58" rx="14" fill="#202c33" stroke="#3fa66b" stroke-width="1.5"/><text x="465" y="145" text-anchor="middle" fill="#e9edef" font-size="17" font-weight="700" font-family="Manrope,sans-serif">Respuesta</text><text x="465" y="165" text-anchor="middle" fill="#9be7b4" font-size="13" font-family="Manrope,sans-serif">15 días hábiles</text></g></svg><figcaption>Tres papeles en un cordón: lo que el cliente llena, lo que ve y lo que recibe</figcaption></figure>
+  </header>
+  <section class="herr-grupo" id="generador">
+    <h2>Generador: hoja de reclamación, aviso para tu web y respuesta</h2>
+    <div class="bv-form">
+      <label><span class="bv-et">Nombre de tu negocio</span><input type="text" maxlength="80" placeholder="Razón social o nombre comercial" autocomplete="organization" data-k="nombre" value=""></label>
+      <div class="bv-dos"><label><span class="bv-et">RUC</span><input type="text" inputmode="numeric" maxlength="11" placeholder="20123456789" data-k="ruc" value=""></label><label><span class="bv-et">Correo para reclamos</span><input type="text" maxlength="80" placeholder="reclamos@tunegocio.pe" data-k="correo" value=""></label></div>
+      <label><span class="bv-et">Dirección del establecimiento</span><input type="text" maxlength="120" placeholder="Calle, número, distrito" data-k="dir" value=""></label>
+      <div><span class="bv-et">¿Cómo vendes?</span><div class="h2-chips" role="group"><button type="button" data-k="modo" data-v="online" aria-pressed="true">Solo en internet</button><button type="button" data-k="modo" data-v="mixto" aria-pressed="false">Local y web</button><button type="button" data-k="modo" data-v="local" aria-pressed="false">Solo local</button></div></div>
+      <label><span class="bv-et">Fecha en que entró un reclamo (opcional)</span><input type="date" data-k="fecha" value=""></label>
+    </div>
+    <div class="bv-salida" data-salida aria-live="polite"><div class="bv-salidas"><div class="bv-card"><h3>1 · Hoja de reclamación (borrador)</h3><p class="bv-sub">Los campos mínimos que Indecopi indica, con los datos de tu negocio. El formato oficial lo generas en «Tu Libro de Reclamaciones».</p><textarea data-t="hoja" rows="9" aria-label="1 · Hoja de reclamación (borrador)">LIBRO DE RECLAMACIONES · HOJA DE RECLAMACIÓN N.º 000001
+Proveedor: [razón social o nombre comercial] · RUC [RUC de 11 dígitos]
+Dirección del establecimiento: [dirección del establecimiento]
+Fecha del reclamo o queja: [dd/mm/aaaa]
+
+1. IDENTIFICACIÓN DEL CONSUMIDOR
+Nombre: ____________  DNI o CE: ____________  Teléfono: ____________
+Domicilio: ____________  Correo electrónico: ____________  (si es menor de edad: datos de su padre, madre o representante)
+
+2. IDENTIFICACIÓN DEL PRODUCTO O SERVICIO CONTRATADO
+Producto o servicio: ____________  Monto: S/ ________
+
+3. DETALLE DEL RECLAMO O QUEJA
+( ) Reclamo   ( ) Queja
+Detalle: ______________________________
+Pedido concreto del consumidor: ______________________________
+
+4. ACCIONES ADOPTADAS POR EL PROVEEDOR (espacio del proveedor)
+[ ______________________________ ]
+
+Firma del consumidor (libro físico). En el libro virtual, un mecanismo que la reemplace y acredite su conformidad.</textarea><div class="bv-pie"><span class="bv-cont">937 caracteres</span><button type="button" class="bv-btn" data-copiar="hoja">Copiar</button></div></div><div class="bv-card"><h3>2 · Texto del aviso para tu web</h3><p class="bv-sub">Va en la página de inicio de tu sitio, junto al enlace al formulario.</p><textarea data-t="aviso" rows="9" aria-label="2 · Texto del aviso para tu web">LIBRO DE RECLAMACIONES
+[razón social o nombre comercial] · RUC [RUC de 11 dígitos] · [dirección del establecimiento]
+¿Algo no salió bien? Registra tu reclamo o queja aquí: [enlace a tu formulario].
+Te enviamos una copia a tu correo y respondemos por escrito en un máximo de 15 días hábiles. Atención de reclamos: [correo para reclamos]</textarea><div class="bv-pie"><span class="bv-cont">335 caracteres</span><button type="button" class="bv-btn" data-copiar="aviso">Copiar</button></div></div><div class="bv-card"><h3>3 · Respuesta al consumidor</h3><p class="bv-sub">Por escrito, por carta o por el correo que dejó el consumidor.</p><textarea data-t="resp" rows="9" aria-label="3 · Respuesta al consumidor">Estimado/a [nombre del consumidor]: recibimos su [reclamo / queja] N.º [número] del [fecha], registrado en el Libro de Reclamaciones de [razón social o nombre comercial].
+
+Acciones adoptadas: [qué revisamos y qué hicimos].
+Respuesta a su pedido: [lo aceptamos y haremos X / no lo aceptamos por estos motivos: …].
+Esta respuesta se envía por escrito y dentro del plazo de 15 días hábiles.
+
+Atentamente,
+[razón social o nombre comercial]</textarea><div class="bv-pie"><span class="bv-cont">435 caracteres</span><button type="button" class="bv-btn" data-copiar="resp">Copiar</button></div></div><div class="bv-card"><h3>4 · Plazo y lista de control</h3><p class="bv-sub">Según el tipo de negocio que elegiste.</p><p class="bv-aviso" data-ruc="">Escribe tu RUC de 11 dígitos para completar los textos.</p><p data-limite="" style="margin:10px 0;font:700 15.5px/1.45 var(--ui)">Elige la fecha del reclamo y te mostramos el último día para responder (15 días hábiles, sin prórroga).</p><ul class="pq-lista" data-check><li>Libro virtual accesible en el mismo sitio donde vendes (web, tienda online).</li><li>Aviso visible en la página de inicio, con el enlace al libro.</li><li>El consumidor puede imprimir su hoja o recibir una copia en su correo.</li><li>Libro físico de respaldo, por si el virtual falla.</li><li>No se legaliza ante notario ni se registra en Indecopi.</li><li class="no">Si tus ingresos anuales son de 3000 UIT o más, debes reportar los reclamos al SIREC de Indecopi.</li></ul></div></div></div>
+    <p class="bv-nota">Es un borrador para ordenar tus textos, no asesoría legal ni el formato oficial. El formato oficial y el aviso con su diseño los generas gratis en <a href="https://consumidor.indecopi.gob.pe/tulibro/#/" target="_blank" rel="noopener">«Tu Libro de Reclamaciones» de Indecopi</a>. Datos revisados el 24.11.2026 en las páginas de Indecopi y gob.pe de la sección «De dónde sale cada dato».</p>
+    <div class="bv-cta"><h3>¿Aún no tienes web donde poner el libro?</h3><p>Cuéntanos tu negocio por WhatsApp y te decimos qué página te conviene; el aviso del libro entra como una sección más.</p><a class="bv-btn" href="https://wa.me/51974273080?text=Hola%2C%20vi%20el%20generador%20del%20libro%20de%20reclamaciones%20en%20leonverde.pe%20y%20quiero%20una%20web%20para%20mi%20negocio." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2.2a9.8 9.8 0 0 0-8.4 14.8L2.2 21.8l4.9-1.3A9.8 9.8 0 1 0 12 2.2Zm0 17.8c-1.5 0-3-.4-4.2-1.2l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 20Z"/><path fill="#fff" d="M16.5 14.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg><span>Escríbenos por WhatsApp</span></a></div>
+  </section>
+  <section class="herr-grupo" id="quien" style="--c:#e2b33c">
+    <h2>Quién debe tener libro de reclamaciones</h2>
+    <p class="herr-texto">Según las preguntas y respuestas que publica Indecopi, todos los establecimientos comerciales abiertos al público, sean físicos o virtuales (como páginas web o plataformas en línea), deben contar con un Libro de Reclamaciones. Puede ser físico o virtual, y el proveedor puede elaborarlo o adquirirlo libremente siempre que cumpla el formato oficial. Si tu negocio vende por internet, el libro virtual tiene que estar accesible en el mismo medio donde ofreces tus productos o servicios, y debe permitir al consumidor imprimir su hoja o recibir una copia en su correo.</p>
+        <p class="herr-texto">Hay una novedad que conviene seguir. El 11 de noviembre de 2025, Indecopi informó que el Congreso aprobó una ley que incorpora expresamente a las plataformas digitales de comercio electrónico a esta obligación, con un enlace visible y permanente al libro en sus portales o aplicaciones, y que entraría en vigor cuando el Ejecutivo adecúe el reglamento. No verificamos si ese reglamento ya fue adecuado; antes de publicar, confirma el estado en las páginas de Indecopi.</p>
+  </section>
+  <section class="herr-grupo" id="hoja" style="--c:#3fa66b">
+    <h2>Qué lleva la hoja de reclamación</h2>
+    <p class="herr-texto">El formato oficial está en el Anexo I del Decreto Supremo N.º 011-2011-PCM y, según Indecopi, incluye como mínimo estos puntos. El generador de arriba los pone ya ordenados.</p>
+        <ul class="bv-claves"><li><b>Numeración correlativa</b> de cada hoja y la <b>identificación del proveedor</b>: razón social, RUC y dirección.</li><li><b>Fecha</b> del reclamo o queja.</li><li><b>Identificación del consumidor:</b> nombre, DNI, teléfono y correo; si es menor de edad, los datos de su padre o representante.</li><li><b>Descripción y monto</b> del producto o servicio.</li><li><b>Detalle</b> del reclamo o queja y el <b>pedido concreto</b> del consumidor.</li><li><b>Espacio para las acciones</b> o comentarios del proveedor.</li><li><b>Firma</b> del consumidor, solo en el libro físico; en el virtual se usa un mecanismo que la reemplace.</li></ul>
+        <p class="herr-texto">Dos detalles prácticos que Indecopi también indica: el libro no se legaliza ante notario ni se registra o certifica en Indecopi, y quien tiene libro virtual debe tener además un libro físico de respaldo para cuando el virtual no se pueda usar.</p>
+  </section>
+  <section class="herr-grupo" id="pasos" style="--c:#ea7a2c">
+    <h2>Cómo ponerlo en tu web, paso a paso</h2>
+    <ol class="bv-pasos"><li>Genera la hoja oficial y el aviso con diseño en <a href="https://consumidor.indecopi.gob.pe/tulibro/#/" target="_blank" rel="noopener">Tu Libro de Reclamaciones</a>; es una plataforma gratuita de Indecopi pensada para microempresas y emprendedores.</li><li>Pega en tu página de inicio el texto del aviso del generador de arriba, con el enlace a tu formulario. Que se vea sin buscar: en la cabecera o en el pie de todas las páginas.</li><li>Haz que el formulario guarde el reclamo con número correlativo, fecha y tus datos, y que le envíe una copia al correo del consumidor.</li><li>Define quién lee ese correo y cada cuánto: el plazo corre desde el día en que entra el reclamo.</li><li>Prepara el libro físico de respaldo y déjalo a la mano en tu local.</li></ol>
+  </section>
+  <section class="herr-grupo" id="responder" style="--c:#e0a15a">
+    <h2>Cómo responder un reclamo sin perder el plazo</h2>
+    <p class="herr-texto">El plazo máximo para responder es de 15 días hábiles, improrrogables; incumplirlo es una infracción administrativa por la que el proveedor podría ser denunciado ante Indecopi. La respuesta debe ser escrita, por carta o por el correo que indicó el consumidor, e informar las acciones adoptadas. Si no aceptas lo que pide, debes fundamentar tu posición. Para libros virtuales, guarda el correo enviado y la constancia de entrega o lectura: es tu prueba.</p>
+        <p class="herr-texto">Quien responde eres tú, no Indecopi: la institución solo supervisa y fiscaliza que cumplas. En el generador, escribe la fecha de un reclamo y verás el último día para contestar. Nuestro cálculo salta sábados y domingos, pero no resta feriados; si hay uno en el medio, revisa el calendario y adelanta tu respuesta. Los proveedores con ingresos anuales de 3000 UIT o más, además, deben reportar los reclamos al SIREC de Indecopi.</p>
+  </section>
+  <section class="herr-grupo" id="estudio" style="--c:#3fa66b">
+    <h2>Si aún no tienes web: la página donde vive el libro</h2>
+    <p class="herr-texto">El libro virtual necesita un lugar: una página tuya, accesible, con el aviso a la vista. En León Verde armamos esa página desde Pisac para negocios de todo el Perú. La Landing «Inicio» es una sola página con 5–6 bloques, botón de WhatsApp, dominio y hosting el primer año; el aviso del libro de reclamaciones va como una sección más y el formulario lo definimos contigo.</p>
+    <div class="herr-precios"><div class="precio-hilo">
+      <p class="precio-hilo-nombre">Landing «Inicio»</p>
+      <p class="pr-precio"><b>S/ 500</b> <span class="pr-unidad"></span> <small>≈ US$ 145</small></p>
+      <p class="pr-resto">7 días</p>
+      <p class="precio-hilo-texto">Una página, 5–6 bloques, español + inglés, botón de WhatsApp, dominio y hosting el primer año.</p>
+      <div class="precio-hilo-botones"><a class="pr-quiero" href="https://wa.me/51974273080?text=Hola%2C%20me%20interesa%20%C2%ABLanding%20Inicio%C2%BB%20de%20Le%C3%B3n%20Verde.%20Vi%20los%20precios%20en%20la%20web." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2.2a9.8 9.8 0 0 0-8.4 14.8L2.2 21.8l4.9-1.3A9.8 9.8 0 1 0 12 2.2Zm0 17.8c-1.5 0-3-.4-4.2-1.2l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 20Z"/><path fill="#fff" d="M16.5 14.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>Quiero esto</a>
+        <a class="precio-hilo-todos" href="https://leonverde.pe/servicios/precios/#inicio">Todos los precios →</a></div>
+    </div></div>
+    <p class="herr-enlaces"><a href="https://leonverde.pe/servicios/web/">Páginas web para negocios →</a><a href="https://leonverde.pe/servicios/web/tienda-online/">Tienda online →</a><a href="https://leonverde.pe/servicios/web/crear-pagina-web/">Crear tu página web →</a><a href="https://leonverde.pe/servicios/precios/">Todos los precios →</a></p>
+  </section>
+  <section class="herr-grupo" id="fuentes" style="--c:#e2b33c">
+    <h2>De dónde sale cada dato</h2>
+    <ul class="bv-fuentes"><li>Indecopi, <a href="https://consumidor.gob.pe/wp-content/uploads/2020/07/Preguntas_Respuestas_LR_12.11.2025.pdf" target="_blank" rel="noopener">Preguntas y respuestas del Libro de Reclamaciones (12.11.2025)</a>: quién debe tenerlo, formato, requisitos, 15 días hábiles, SIREC. Revisado el 24.11.2026.</li>
+      <li>Indecopi en gob.pe, <a href="https://www.gob.pe/institucion/indecopi/noticias/1296574-los-emprendedores-ya-pueden-generar-su-libro-de-reclamaciones-de-manera-rapida-y-sencilla-sin-costo-alguno" target="_blank" rel="noopener">«Tu Libro de Reclamaciones»: plataforma gratuita (24.11.2025)</a>. Revisado el 24.11.2026.</li>
+      <li>Indecopi en gob.pe, <a href="https://www.gob.pe/institucion/indecopi/noticias/1286430-comercios-electronicos-tambien-estan-obligados-a-contar-con-libro-de-reclamaciones-activo-y-visible" target="_blank" rel="noopener">Comercios electrónicos y libro de reclamaciones (11.11.2025)</a>. Revisado el 24.11.2026.</li>
+      <li><a href="https://consumidor.gob.pe/libro-de-reclamaciones/" target="_blank" rel="noopener">Página del Libro de Reclamaciones en consumidor.gob.pe</a>, para el estado vigente de la norma.</li></ul>
+  </section>
+  <section class="herr-grupo herr-faq" id="preguntas" style="--c:#e0a15a">
+    <h2>Preguntas frecuentes</h2>
+    <details><summary>¿Es obligatorio el libro de reclamaciones virtual?</summary><p>Todos los establecimientos comerciales abiertos al público, físicos o virtuales, deben contar con un Libro de Reclamaciones, según Indecopi. Si vendes por una web, el libro virtual debe estar accesible en esa misma web.</p></details>
+    <details><summary>¿Hay un libro de reclamaciones virtual gratis?</summary><p>Sí: Indecopi puso a disposición «Tu Libro de Reclamaciones», una plataforma gratuita que genera el formato oficial de la hoja y el aviso, en versión física y virtual. Está en <a href="https://consumidor.indecopi.gob.pe/tulibro/#/" target="_blank" rel="noopener">consumidor.indecopi.gob.pe/tulibro</a>.</p></details>
+    <details><summary>¿Cuánto tiempo tengo para responder un reclamo?</summary><p>Un máximo de 15 días hábiles, improrrogables. La respuesta debe ser escrita e informar las acciones adoptadas.</p></details>
+    <details><summary>¿Hay que legalizarlo o registrarlo en Indecopi?</summary><p>No. Según Indecopi, el libro no requiere legalización notarial ni se registra o certifica ante Indecopi.</p></details>
+    <details><summary>¿Necesito además un libro físico?</summary><p>Indecopi indica que no es obligatorio tener el físico además del virtual, pero sí un libro físico de respaldo para cuando no se pueda usar el virtual.</p></details>
+    <details><summary>¿Este generador reemplaza el formato oficial?</summary><p>No. Ordena tus textos y te recuerda los campos mínimos, pero el formato oficial está en el Anexo I del Decreto Supremo N.º 011-2011-PCM y se genera en la plataforma de Indecopi.</p></details>
+  </section>
+  <footer class="herr-pie kipu-pie">
+    <h2>Entrega: 5000 años.<br><span>Respuesta: 5 minutos.</span></h2>
+    <div class="pie">
+      <a class="boton boton--wa" href="https://wa.me/51974273080?text=Hola%2C%20vi%20%C2%ABLibro%20de%20reclamaciones%20virtual%C2%BB%20en%20leonverde.pe%20y%20quiero%20informaci%C3%B3n." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2.2a9.8 9.8 0 0 0-8.4 14.8L2.2 21.8l4.9-1.3A9.8 9.8 0 1 0 12 2.2Zm0 17.8c-1.5 0-3-.4-4.2-1.2l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 20Z"/><path fill="#fff" d="M16.5 14.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>WhatsApp</a>
+      <a class="boton boton--tg" href="https://t.me/yan01001" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M21.5 3.6 2.9 10.8c-1.3.5-1.2 1.3-.2 1.6l4.7 1.5 1.8 5.6c.2.6.4.8.8.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.2-1.6ZM9.6 14.2l8.2-7.4c.4-.3-.1-.5-.6-.2L7.6 13l-.1.1 2.1.6-.1.5Z"/></svg>Telegram</a>
+    </div>
+    <p class="h3-idiomas"><a href="https://leonverde.pe/servicios/web/libro-de-reclamaciones/" hreflang="es" lang="es" aria-current="page">ES</a><a href="https://leonverde.pe/servicios/en/web/libro-de-reclamaciones/" hreflang="en" lang="en">EN</a><a href="https://leonverde.pe/servicios/ru/web/libro-de-reclamaciones/" hreflang="ru" lang="ru">RU</a></p>
+    <p class="h3-cusco"><a href="https://leonverde.pe/servicios/cusco/">Estudio en Pisac · diseño web en Cusco</a></p>
+    <p class="h3-cusco h3-estudio" style="margin-top:6px"><a href="https://leonverde.pe/servicios/estudio/">Sobre el estudio</a></p>
+    <p class="h3-cusco"><a href="https://leonverde.pe/servicios/web/libro-de-reclamaciones/" target="_blank" rel="noopener">hecho por León Verde · leonverde.pe</a></p>
+  </footer>
+</main>
+<script>
+(function () {
+  var D = {"sec":"generador","ini":{"nombre":"","ruc":"","correo":"","dir":"","modo":"online","fecha":""},"ui":{"nombre":"Nombre de tu negocio","nombrePh":"Razón social o nombre comercial","ruc":"RUC","correo":"Correo para reclamos","dir":"Dirección del establecimiento","dirPh":"Calle, número, distrito","modo":"¿Cómo vendes?","modos":{"online":"Solo en internet","mixto":"Local y web","local":"Solo local"},"fecha":"Fecha en que entró un reclamo (opcional)","car":"caracteres","copiado":"¡Copiado!","selecciona":"Seleccionado: cópialo","copiar":"Copiar","otra":"Otra versión"},"L":{"phNombre":"[razón social o nombre comercial]","phRuc":"[RUC de 11 dígitos]","phDir":"[dirección del establecimiento]","phCorreo":"[correo para reclamos]","h0":"LIBRO DE RECLAMACIONES · HOJA DE RECLAMACIÓN N.º 000001","h1":"Proveedor","h2":"Dirección del establecimiento","h3":"Fecha del reclamo o queja","s1":"1. IDENTIFICACIÓN DEL CONSUMIDOR","s1a":"Nombre: ____________  DNI o CE: ____________  Teléfono: ____________","s1b":"Domicilio: ____________  Correo electrónico: ____________  (si es menor de edad: datos de su padre, madre o representante)","s2":"2. IDENTIFICACIÓN DEL PRODUCTO O SERVICIO CONTRATADO","s2a":"Producto o servicio: ____________  Monto: S/ ________","s3":"3. DETALLE DEL RECLAMO O QUEJA","s3a":"( ) Reclamo   ( ) Queja","s3b":"Detalle: ______________________________","s3c":"Pedido concreto del consumidor: ______________________________","s4":"4. ACCIONES ADOPTADAS POR EL PROVEEDOR (espacio del proveedor)","firma":"Firma del consumidor (libro físico). En el libro virtual, un mecanismo que la reemplace y acredite su conformidad.","a0":"LIBRO DE RECLAMACIONES","a1":"¿Algo no salió bien? Registra tu reclamo o queja aquí: [enlace a tu formulario].","a2":"Te enviamos una copia a tu correo y respondemos por escrito en un máximo de 15 días hábiles. Atención de reclamos: {c}","r0":"Estimado/a [nombre del consumidor]: recibimos su [reclamo / queja] N.º [número] del [fecha], registrado en el Libro de Reclamaciones de {p}.","r1":"Acciones adoptadas: [qué revisamos y qué hicimos].","r2":"Respuesta a su pedido: [lo aceptamos y haremos X / no lo aceptamos por estos motivos: …].","r3":"Esta respuesta se envía por escrito y dentro del plazo de 15 días hábiles.","r4":"Atentamente,","t1":"1 · Hoja de reclamación (borrador)","sub1":"Los campos mínimos que Indecopi indica, con los datos de tu negocio. El formato oficial lo generas en «Tu Libro de Reclamaciones».","t2":"2 · Texto del aviso para tu web","sub2":"Va en la página de inicio de tu sitio, junto al enlace al formulario.","t3":"3 · Respuesta al consumidor","sub3":"Por escrito, por carta o por el correo que dejó el consumidor.","t4":"4 · Plazo y lista de control","sub4":"Según el tipo de negocio que elegiste.","rucOk":"El RUC tiene 11 dígitos. (No consultamos la SUNAT: revisa que sea el tuyo.)","rucMal":"El RUC lleva 11 dígitos y solo números.","rucVacio":"Escribe tu RUC de 11 dígitos para completar los textos.","limite":"Si el reclamo entró en esa fecha, el último día para responder es el {f} (15 días hábiles). Contamos de lunes a viernes; los feriados no están restados, revisa el calendario.","sinFecha":"Elige la fecha del reclamo y te mostramos el último día para responder (15 días hábiles, sin prórroga).","check":{"online":[[1,"Libro virtual accesible en el mismo sitio donde vendes (web, tienda online)."],[1,"Aviso visible en la página de inicio, con el enlace al libro."],[1,"El consumidor puede imprimir su hoja o recibir una copia en su correo."],[1,"Libro físico de respaldo, por si el virtual falla."],[1,"No se legaliza ante notario ni se registra en Indecopi."],[0,"Si tus ingresos anuales son de 3000 UIT o más, debes reportar los reclamos al SIREC de Indecopi."]],"mixto":[[1,"Local abierto al público y venta por web: libro virtual además, accesible en la misma web."],[1,"Aviso del libro a la vista en el local y en la página de inicio de la web."],[1,"El consumidor puede imprimir su hoja o recibir una copia en su correo."],[1,"Libro físico de respaldo disponible en el local."],[1,"No se legaliza ante notario ni se registra en Indecopi."],[0,"Si tus ingresos anuales son de 3000 UIT o más, debes reportar los reclamos al SIREC de Indecopi."]],"local":[[1,"Libro físico (3 hojas numeradas y autocopiativas) o virtual."],[1,"Aviso del libro a la vista, en un lugar visible del local."],[1,"La hoja original es para el consumidor; una copia queda contigo."],[1,"Si tienes más de un local, cada uno lleva su libro y su código."],[1,"No se legaliza ante notario ni se registra en Indecopi."],[0,"Si tus ingresos anuales son de 3000 UIT o más, debes reportar los reclamos al SIREC de Indecopi."]]}}};
+  var H = { esc: s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"), num: v => { const n = parseFloat(String(v === undefined || v === null ? "" : v).replace(/\s/g, "").replace(",", ".")); return isFinite(n) ? n : NaN; }, fmt: (n, d) => { if (!isFinite(n)) return "—"; const s = Math.abs(n).toFixed(d === undefined ? 2 : d).split("."); return (n < 0 ? "−" : "") + s[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",") + (s[1] ? "." + s[1] : ""); }, br: s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\n/g, "<br>"), card: function (D, id, titulo, sub, txt, ancho) { var e = this.esc; return '<div class="bv-card' + (ancho ? " bv-card--ancho" : "") + '"><h3>' + e(titulo) + '</h3><p class="bv-sub">' + e(sub) + '</p><textarea data-t="' + id + '" rows="9" aria-label="' + e(titulo) + '">' + e(txt) + '</textarea><div class="bv-pie"><span class="bv-cont">' + Array.from(txt).length + " " + e(D.ui.car) + '</span><button type="button" class="bv-btn" data-copiar="' + id + '">' + e(D.ui.copiar) + "</button></div></div>"; } };
+  var salida = function salidaLibro(D, st, H) {
+  var L = D.L, e = H.esc;
+  var nom = String(st.nombre || "").trim() || L.phNombre, ruc = String(st.ruc || "").trim(), dir = String(st.dir || "").trim() || L.phDir, cor = String(st.correo || "").trim() || L.phCorreo;
+  var rucOk = /^\d{11}$/.test(ruc), rucTxt = ruc || L.phRuc;
+  var hoja = [L.h0, L.h1 + ": " + nom + " · RUC " + rucTxt, L.h2 + ": " + dir, L.h3 + ": [dd/mm/aaaa]", "",
+    L.s1, L.s1a, L.s1b, "", L.s2, L.s2a, "", L.s3, L.s3a, L.s3b, L.s3c, "", L.s4, "[ ______________________________ ]", "", L.firma].join("\n");
+  var aviso = [L.a0, nom + " · RUC " + rucTxt + " · " + dir, L.a1, L.a2.replace("{c}", cor)].join("\n");
+  var resp = [L.r0.replace("{p}", nom), "", L.r1, L.r2, L.r3, "", L.r4, nom].join("\n");
+  var lim = "";
+  if (/^\d{4}-\d{2}-\d{2}$/.test(st.fecha || "")) {
+    var p = st.fecha.split("-"), d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])), n = 0;
+    while (n < 15) { d.setUTCDate(d.getUTCDate() + 1); var w = d.getUTCDay(); if (w !== 0 && w !== 6) n++; }
+    var z = function (x) { return (x < 10 ? "0" : "") + x; };
+    lim = z(d.getUTCDate()) + "/" + z(d.getUTCMonth() + 1) + "/" + d.getUTCFullYear();
+  }
+  var chk = L.check[st.modo] || L.check.online;
+  var o = '<div class="bv-salidas">';
+  o += H.card(D, "hoja", L.t1, L.sub1, hoja, false);
+  o += H.card(D, "aviso", L.t2, L.sub2, aviso, false);
+  o += H.card(D, "resp", L.t3, L.sub3, resp, false);
+  o += '<div class="bv-card"><h3>' + e(L.t4) + '</h3><p class="bv-sub">' + e(L.sub4) + '</p>';
+  o += '<p class="bv-aviso" data-ruc="' + (rucOk ? "1" : ruc ? "0" : "") + '"' + (ruc && !rucOk ? " data-falta" : "") + ">" + e(rucOk ? L.rucOk : ruc ? L.rucMal : L.rucVacio) + "</p>";
+  o += '<p data-limite="' + e(lim) + '" style="margin:10px 0;font:700 15.5px/1.45 var(--ui)">' + e(lim ? L.limite.replace("{f}", lim) : L.sinFecha) + "</p>";
+  o += '<ul class="pq-lista" data-check>' + chk.map(function (x) { return "<li" + (x[0] ? "" : ' class="no"') + ">" + e(x[1]) + "</li>"; }).join("") + "</ul></div>";
+  o += "</div>";
+  return o;
+};
+  var arranque = function arranque(D, salida, Hh) {
+  var sec = document.getElementById(D.sec); if (!sec) return;
+  var out = sec.querySelector("[data-salida]"), st = JSON.parse(JSON.stringify(D.ini));
+  function pintar() { out.innerHTML = salida(D, st, Hh); sec.dataset.listo = "1"; }
+  function copiar(btn) {
+    var k = btn.getAttribute("data-copiar"), ta = out.querySelector('[data-t="' + k + '"]'), txt = ta ? (ta.value !== undefined && ta.tagName === "TEXTAREA" ? ta.value : ta.textContent) : "";
+    var etq = btn.getAttribute("data-etq") || btn.textContent; btn.setAttribute("data-etq", etq);
+    var listo = function (ok) { btn.dataset.copiado = ok ? "1" : "0"; btn.textContent = ok ? D.ui.copiado : D.ui.selecciona; setTimeout(function () { btn.textContent = etq; }, 1800); };
+    var plan_b = function () { var ok = false; try { ta.focus(); if (ta.select) ta.select(); ok = document.execCommand("copy"); } catch (e) {} listo(ok); };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(function () { listo(true); }, plan_b); else plan_b();
+  }
+  sec.addEventListener("click", function (ev) {
+    var b = ev.target.closest("button"); if (!b) return;
+    if (b.hasAttribute("data-k")) {
+      var k = b.getAttribute("data-k"); st[k] = b.getAttribute("data-v");
+      sec.querySelectorAll('button[data-k="' + k + '"]').forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+      pintar();
+    } else if (b.hasAttribute("data-copiar")) copiar(b);
+    else if (b.hasAttribute("data-otra")) { st.v = (parseInt(st.v, 10) || 0) + 1; pintar(); }
+  });
+  sec.addEventListener("input", function (ev) {
+    var el = ev.target;
+    if (el.hasAttribute("data-k") && el.tagName === "INPUT") { st[el.getAttribute("data-k")] = el.value; pintar(); }
+  });
+  pintar();
+};
+  arranque(D, salida, H);
+})();
+</script>
+</body>
+</html>
